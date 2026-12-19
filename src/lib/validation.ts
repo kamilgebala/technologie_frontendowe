@@ -32,6 +32,8 @@ export type NoteFormState = {
   errors: FieldErrors;
   /** Wpisane wartości – wracają do pól po błędzie, bo React 19 resetuje formularz po akcji. */
   values: Partial<Record<keyof NoteInput, string>>;
+  /** Błąd niezwiązany z konkretnym polem (np. notatka została w międzyczasie usunięta). */
+  message?: string;
 };
 
 export const initialNoteFormState: NoteFormState = { errors: {}, values: {} };

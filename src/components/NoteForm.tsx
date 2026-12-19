@@ -17,7 +17,8 @@ export default function NoteForm({ action, defaultValues = {}, submitLabel = "Za
   const [state, formAction] = useActionState(action, initialNoteFormState);
 
   // Po błędzie pokazujemy to, co użytkownik wpisał; wcześniej – wartości początkowe
-  const values = state.errors.title || state.errors.content ? state.values : defaultValues;
+  const hasError = !!(state.errors.title || state.errors.content || state.message);
+  const values = hasError ? state.values : defaultValues;
 
   return (
     // noValidate: atrybuty required/minLength zostają dla czytników ekranu, ale walidację
@@ -60,6 +61,12 @@ export default function NoteForm({ action, defaultValues = {}, submitLabel = "Za
           </p>
         )}
       </div>
+
+      {state.message && (
+        <p role="alert" className="error" style={{ margin: 0 }}>
+          {state.message}
+        </p>
+      )}
 
       <div style={{ display: "flex", gap: 8 }}>
         <SubmitButton>{submitLabel}</SubmitButton>
