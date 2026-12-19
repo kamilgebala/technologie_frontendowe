@@ -60,3 +60,15 @@ export async function deleteNoteAction(id: string): Promise<void> {
   await deleteNote(id);
   revalidatePath("/notes"); // lista odświeży się bez ręcznego przeładowania strony
 }
+
+/**
+ * Przypięcie / odpięcie notatki. Wywoływana z NoteCard (useOptimistic) – argumenty przychodzą
+ * z sieci, więc sprawdzamy ich typy, zanim trafią do bazy.
+ */
+export async function togglePinAction(id: string, pinned: boolean): Promise<void> {
+  if (typeof id !== "string" || typeof pinned !== "boolean") {
+    throw new Error("Niepoprawne dane przypięcia");
+  }
+  await updateNote(id, { pinned });
+  revalidatePath("/notes");
+}
