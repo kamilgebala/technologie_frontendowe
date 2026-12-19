@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import Comments, { CommentsSkeleton } from "@/components/Comments";
 import { getCoverUrl, getExcerpt, getPostWithAuthor, getPosts } from "@/lib/api";
 
 type Props = { params: Promise<{ id: string }> };
@@ -74,6 +76,11 @@ export default async function PostPage({ params }: Props) {
       {post.body.split("\n").map((paragraph, i) => (
         <p key={i}>{paragraph}</p>
       ))}
+
+      {/* Wpis jest wysyłany od razu, komentarze „dopływają” w strumieniu, gdy będą gotowe */}
+      <Suspense fallback={<CommentsSkeleton />}>
+        <Comments postId={post.id} />
+      </Suspense>
     </article>
   );
 }

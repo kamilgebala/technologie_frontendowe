@@ -1,5 +1,6 @@
 // Warstwa danych – zewnętrzne API JSONPlaceholder (bez klucza).
 // Komponenty serwerowe wywołują te funkcje bezpośrednio (async/await), bez useEffect.
+import { demoDelay } from "./demo-delay";
 
 export type ApiPost = { userId: number; id: number; title: string; body: string };
 export type ApiUser = { id: number; name: string; username: string; email: string; company: { name: string } };
@@ -24,6 +25,7 @@ export class ApiError extends Error {
  * `false` – bufor bez limitu czasu. Od Next.js 15 fetch domyślnie NIE jest buforowany.
  */
 async function fetchJson<T>(path: string, revalidate: number | false = 3600): Promise<T> {
+  await demoDelay(); // sztuczne opóźnienie do obserwacji streamingu (DEMO_DELAY_MS)
   const res = await fetch(`${API_URL}${path}`, { next: { revalidate } });
   if (!res.ok) throw new ApiError(res.status, path);
   return (await res.json()) as T;

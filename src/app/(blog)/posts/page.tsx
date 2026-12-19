@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import PostGrid from "@/components/PostGrid";
-import { getPostsWithAuthors } from "@/lib/api";
+import { Suspense } from "react";
+import { PostGridSkeleton } from "@/components/PostGrid";
+import PostResults from "@/components/PostResults";
 
 export const metadata: Metadata = {
   title: "Wpisy",
@@ -20,36 +20,15 @@ export default async function PostsPage({ searchParams }: Props) {
   // searchParams to Promise; jego użycie sprawia, że strona renderuje się dynamicznie (ƒ)
   const params = await searchParams;
   const author = Number(first(params.author)) || null;
-  const q = first(params.q).trim().toLowerCase();
-
-  const posts = (await getPostsWithAuthors()).filter(
-    (post) =>
-      (author === null || post.userId === author) &&
-      (q === "" || post.title.toLowerCase().includes(q) || post.body.toLowerCase().includes(q)),
-  );
-
-  const authorName = author !== null ? posts[0]?.author.name : undefined;
-  const isFiltered = author !== null || q !== "";
+  const q = first(params.q).trim();
 
   return (
     <>
       <h1>Wpisy</h1>
-      <p className="muted" role="status">
-        Liczba wyników: <strong>{posts.length}</strong>
-        {authorName && <> · autor: {authorName}</>}
-        {q && <> · fraza: „{q}”</>}
-        {isFiltered && (
-          <>
-            {" · "}
-            <Link href="/posts">wyczyść filtry</Link>
-          </>
-        )}
-      </p>
-      {posts.length > 0 ? (
-        <PostGrid posts={posts} />
-      ) : (
-        <p>Brak wpisów spełniających kryteria.</p>
-      )}
+      {/* key zależny od filtrów resetuje granicę Suspense – po zmianie filtra znów widać szkielet */}
+      <Suspense key={`${author ?? ""}|${q}`} fallback={<PostGridSkeleton />}>
+        <PostResults author={author} q={q} />
+      </Suspense>
     </>
   );
 }
