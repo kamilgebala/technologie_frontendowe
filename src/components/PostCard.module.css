@@ -1,0 +1,7 @@
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.image { width: 100%; height: auto; display: block; }
+.body { padding: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.title { margin: 8px 0 0; font-size: 1.1rem; }
+.title a { color: var(--text); }
+.meta { margin: auto 0 0; padding-top: 8px; font-size: .85rem; color: var(--muted); }
