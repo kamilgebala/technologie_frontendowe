@@ -1,9 +1,10 @@
 import Link from "next/link";
 import PostGrid from "@/components/PostGrid";
-import { getAllPosts } from "@/lib/posts";
+import { getPostsWithAuthors } from "@/lib/api";
 
 export default async function HomePage() {
-  const latest = (await getAllPosts()).slice(0, 3);
+  // API nie zwraca dat – za „najnowsze” uznajemy wpisy z największym id
+  const latest = (await getPostsWithAuthors()).sort((a, b) => b.id - a.id).slice(0, 3);
 
   return (
     <>

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { getAllTags } from "@/lib/posts";
+import { getUsers } from "@/lib/api";
 
 export default async function BlogLayout({ children }: { children: React.ReactNode }) {
-  const tags = await getAllTags();
+  const users = await getUsers();
 
   return (
     <div
@@ -15,7 +15,7 @@ export default async function BlogLayout({ children }: { children: React.ReactNo
     >
       <div>{children}</div>
       <aside
-        aria-labelledby="tags-heading"
+        aria-labelledby="authors-heading"
         style={{
           background: "var(--card)",
           border: "1px solid var(--border)",
@@ -25,15 +25,13 @@ export default async function BlogLayout({ children }: { children: React.ReactNo
           top: 80,
         }}
       >
-        <h2 id="tags-heading" style={{ fontSize: "1rem", margin: "0 0 12px" }}>
-          Tagi
+        <h2 id="authors-heading" style={{ fontSize: "1rem", margin: "0 0 12px" }}>
+          Autorzy
         </h2>
-        <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexWrap: "wrap", gap: 6 }}>
-          {tags.map((tag) => (
-            <li key={tag}>
-              <Link href={`/tags/${encodeURIComponent(tag)}`} className="tag">
-                {tag}
-              </Link>
+        <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 6 }}>
+          {users.map((user) => (
+            <li key={user.id}>
+              <Link href={`/posts?author=${user.id}`}>{user.name}</Link>
             </li>
           ))}
         </ul>
