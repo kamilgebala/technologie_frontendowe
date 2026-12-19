@@ -31,6 +31,7 @@ export default function PostSearch() {
     const params = new URLSearchParams(searchParams); // zachowujemy pozostałe parametry, np. author
     if (q) params.set("q", q);
     else params.delete("q");
+    params.delete("page"); // nowa fraza = inne wyniki, wracamy na pierwszą stronę
 
     setPushedQ(q);
     const query = params.toString();

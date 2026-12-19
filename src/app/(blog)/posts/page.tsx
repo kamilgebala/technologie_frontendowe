@@ -22,6 +22,8 @@ export default async function PostsPage({ searchParams }: Props) {
   const params = await searchParams;
   const author = Number(first(params.author)) || null;
   const q = first(params.q).trim();
+  const pageNumber = Number(first(params.page));
+  const page = Number.isInteger(pageNumber) && pageNumber > 0 ? pageNumber : 1;
 
   return (
     <>
@@ -31,8 +33,8 @@ export default async function PostsPage({ searchParams }: Props) {
         <PostSearch />
       </Suspense>
       {/* key zależny od filtrów resetuje granicę Suspense – po zmianie filtra znów widać szkielet */}
-      <Suspense key={`${author ?? ""}|${q}`} fallback={<PostGridSkeleton />}>
-        <PostResults author={author} q={q} />
+      <Suspense key={`${author ?? ""}|${q}|${page}`} fallback={<PostGridSkeleton />}>
+        <PostResults author={author} q={q} page={page} />
       </Suspense>
     </>
   );
