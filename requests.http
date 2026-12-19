@@ -1,0 +1,29 @@
+### Gotowe zapytania do testowania API (rozszerzenie VS Code "REST Client" lub JetBrains HTTP Client)
+@host = http://localhost:3000
+
+### Lista notatek
+GET {{host}}/api/notes
+
+### Dodanie notatki (poprawne dane) -> 201
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{ "title": "Notatka z API", "content": "Dodana przez Route Handler" }
+
+### Dodanie notatki (zbyt krótki tytuł) -> 422
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{ "title": "ab", "content": "" }
+
+### Pobranie jednej notatki (wstaw id z listy) -> 200 / 404
+GET {{host}}/api/notes/WSTAW-ID
+
+### Aktualizacja -> 200
+PUT {{host}}/api/notes/WSTAW-ID
+Content-Type: application/json
+
+{ "title": "Zmieniony tytuł", "content": "Zmieniona treść" }
+
+### Usunięcie -> 204
+DELETE {{host}}/api/notes/WSTAW-ID

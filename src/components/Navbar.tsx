@@ -7,6 +7,7 @@ import styles from "./Navbar.module.css";
 const links = [
   { href: "/", label: "Start" },
   { href: "/posts", label: "Wpisy" },
+  { href: "/notes", label: "Notatki" },
   { href: "/about", label: "O nas" },
 ];
 
