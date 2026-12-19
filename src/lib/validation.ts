@@ -26,3 +26,12 @@ export type FieldErrors = Partial<Record<keyof NoteInput, string[]>>;
 export function toFieldErrors(error: z.ZodError<NoteInput>): FieldErrors {
   return z.flattenError(error).fieldErrors;
 }
+
+/** Stan formularza notatki zwracany przez Server Action (useActionState). */
+export type NoteFormState = {
+  errors: FieldErrors;
+  /** Wpisane wartości – wracają do pól po błędzie, bo React 19 resetuje formularz po akcji. */
+  values: Partial<Record<keyof NoteInput, string>>;
+};
+
+export const initialNoteFormState: NoteFormState = { errors: {}, values: {} };
