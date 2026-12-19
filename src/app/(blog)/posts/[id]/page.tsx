@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Comments, { CommentsSkeleton } from "@/components/Comments";
+import FavoriteButton from "@/components/FavoriteButton";
 import { getCoverUrl, getExcerpt, getPostWithAuthor, getPosts } from "@/lib/api";
 
 type Props = { params: Promise<{ id: string }> };
@@ -61,6 +62,11 @@ export default async function PostPage({ params }: Props) {
       <p className="muted" style={{ marginTop: 0 }}>
         <Link href={`/posts?author=${post.author.id}`}>{post.author.name}</Link> ·{" "}
         {post.author.company.name}
+      </p>
+
+      {/* jedyna „wyspa interaktywności” na tej stronie – tylko ten kod trafia do przeglądarki */}
+      <p>
+        <FavoriteButton postId={post.id} />
       </p>
 
       <Image

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PostGridSkeleton } from "@/components/PostGrid";
 import PostResults from "@/components/PostResults";
+import PostSearch, { PostSearchFallback } from "@/components/PostSearch";
 
 export const metadata: Metadata = {
   title: "Wpisy",
@@ -25,6 +26,10 @@ export default async function PostsPage({ searchParams }: Props) {
   return (
     <>
       <h1>Wpisy</h1>
+      {/* useSearchParams w komponencie klienckim wymaga granicy Suspense */}
+      <Suspense fallback={<PostSearchFallback />}>
+        <PostSearch />
+      </Suspense>
       {/* key zależny od filtrów resetuje granicę Suspense – po zmianie filtra znów widać szkielet */}
       <Suspense key={`${author ?? ""}|${q}`} fallback={<PostGridSkeleton />}>
         <PostResults author={author} q={q} />
